@@ -1,0 +1,13 @@
+Retinal Blood Vessel Segmentation - Technical Stack
+
+1. CORE FRAMEWORKS & LIBRARIES
+- PyTorch (torch, torch.nn, torch.utils.data, torch.optim): The primary deep learning framework used to build the U-Net architecture, define the custom BCEDiceLoss, execute the backward pass gradients, and manage the Adam optimizer and ReduceLROnPlateau scheduler.
+- OpenCV (cv2): Used extensively for all computer vision tasks, including reading/writing images, extracting the green color channel, applying Gamma Correction, executing the CLAHE contrast filter, and performing the post-processing morphological closing and connected component analysis.
+- Albumentations: The specialized, high-performance image augmentation library used in the pipeline to dynamically rotate and flip the dataset while maintaining strict alignment between the raw images and the ground truth masks.
+- NumPy: Used for fast matrix math, tensor manipulation, adding batch/channel dimensions (np.expand_dims), and calculating the final evaluation Dice score on the CPU.
+- Matplotlib (matplotlib.pyplot): Used to generate the final visual comparison grids (Input vs. Prediction vs. Ground Truth) and to plot the training/validation learning curves.
+- Standard Python Libraries: os and glob (for filepath management and batch loading), random (for sample selection), time (for epoch logging), and tqdm (for generating the dynamic progress bars in the console).
+
+2. HARDWARE & ENVIRONMENT
+- Google Colab: The cloud-based Jupyter Notebook environment used to write and execute the pipeline.
+- NVIDIA T4 GPU: The hardware accelerator utilized to process the matrix multiplication of the U-Net via PyTorch's CUDA backend.
